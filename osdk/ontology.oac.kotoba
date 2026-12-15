@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-suki
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sukifarmtractormanufacturing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-suki")
+  (:iri-base "https://itonami.cloud/ns/suki-farm-tractor-manufacturing#")
+
+  (class :suki-farm-tractor-manufacturing/ChassisAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:suki-farm-tractor-manufacturing/DomainGovernedArtifact])
+    (:primary-key :suki-farm-tractor-manufacturing/entityId)
+    (:required [:suki-farm-tractor-manufacturing/entityId :suki-farm-tractor-manufacturing/chassisSerial :suki-farm-tractor-manufacturing/frameGaugeMm :suki-farm-tractor-manufacturing/weldPassRate :suki-farm-tractor-manufacturing/attestationTimestamp :suki-farm-tractor-manufacturing/isStructurallyCertified])
+    (:invariant "isStructurallyCertified == true => weldPassRate == 1.0 && frameGaugeMm >= minFrameGauge && frameGaugeMm <= maxFrameGauge")
+    (:meaning "Enforces that no chassis attestation can be structurally certified unless all weld joints have passed NDT inspection and frame gauge is with"))
+
+  (class :suki-farm-tractor-manufacturing/PowertrainAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:suki-farm-tractor-manufacturing/DomainGovernedArtifact])
+    (:primary-key :suki-farm-tractor-manufacturing/entityId)
+    (:required [:suki-farm-tractor-manufacturing/entityId :suki-farm-tractor-manufacturing/engineSerial :suki-farm-tractor-manufacturing/ratedHorsepower :suki-farm-tractor-manufacturing/fuelSystemType :suki-farm-tractor-manufacturing/attestationTimestamp :suki-farm-tractor-manufacturing/hasMechanicalGovernor])
+    (:invariant "hasMechanicalGovernor == true && ratedHorsepower >= 50 && ratedHorsepower <= 200")
+    (:meaning "Guarantees that all certified powertrains use mechanical governors and reject any electronic control unit integration per the suki manufactu"))
+
+  (class :suki-farm-tractor-manufacturing/FieldTestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:suki-farm-tractor-manufacturing/DomainGovernedArtifact])
+    (:primary-key :suki-farm-tractor-manufacturing/entityId)
+    (:required [:suki-farm-tractor-manufacturing/entityId :suki-farm-tractor-manufacturing/testDate :suki-farm-tractor-manufacturing/fieldAreaHectares :suki-farm-tractor-manufacturing/plowDepthCm :suki-farm-tractor-manufacturing/hoursOperated :suki-farm-tractor-manufacturing/isFieldTestPassed])
+    (:invariant "hasSurveillanceHardware == false")
+    (:meaning "Enforces the explicit rejection of surveillance hardware integration in cab assemblies, a core tenet of the suki manufacturing methodology."))
+
+  (class :suki-farm-tractor-manufacturing/SilenSukiReview
+    (:extends [:kotoba/Resource])
+    (:implements [:suki-farm-tractor-manufacturing/DomainGovernedArtifact])
+    (:primary-key :suki-farm-tractor-manufacturing/entityId)
+    (:required [:suki-farm-tractor-manufacturing/entityId :suki-farm-tractor-manufacturing/reviewDate :suki-farm-tractor-manufacturing/paintQualityScore :suki-farm-tractor-manufacturing/hitchPtoCompatible :suki-farm-tractor-manufacturing/emissionsAuditPassed :suki-farm-tractor-manufacturing/reviewerNotes])
+    (:invariant "isAuditCompliant == true => noxEmissionGPerHour <= maxNoxThreshold && pmEmissionGPerHour <= maxPmThreshold")
+    (:meaning "Ensures that only tractor units with compliant emissions audit records can proceed to final silen suki review and dealer handoff."))
+
+  (class :suki-farm-tractor-manufacturing/EmissionsAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:suki-farm-tractor-manufacturing/DomainGovernedArtifact])
+    (:primary-key :suki-farm-tractor-manufacturing/entityId)
+    (:required [:suki-farm-tractor-manufacturing/entityId :suki-farm-tractor-manufacturing/auditDate :suki-farm-tractor-manufacturing/noxEmissionGperHour :suki-farm-tractor-manufacturing/pmEmissionGperHour :suki-farm-tractor-manufacturing/isAuditCompliant :suki-farm-tractor-manufacturing/auditorSignature])
+    (:invariant "silenReviewExists => fieldTestRecord.isFieldTestPassed == true")
+    (:meaning "Requires that a field test record must exist and pass before a silen suki review can be completed, enforcing the manufacturing-to-field vali"))
+
+  (class :suki-farm-tractor-manufacturing/CabAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:suki-farm-tractor-manufacturing/DomainGovernedArtifact])
+    (:primary-key :suki-farm-tractor-manufacturing/entityId)
+    (:required [:suki-farm-tractor-manufacturing/entityId :suki-farm-tractor-manufacturing/cabSerial :suki-farm-tractor-manufacturing/visibilityAngleDeg :suki-farm-tractor-manufacturing/hasSurveillanceHardware :suki-farm-tractor-manufacturing/attestationTimestamp :suki-farm-tractor-manufacturing/ergonomicPass])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Attestation record for the operator cab assembly, verifying ergonomic fit, visibility, and absence of surveillance hardware integration per the suki manufacturing methodology."))
+
+  (relation :suki-farm-tractor-manufacturing/chassisHasPowertrain
+    (:from :suki-farm-tractor-manufacturing/ChassisAttestation)
+    (:to :suki-farm-tractor-manufacturing/PowertrainAttestation)
+    (:foreign-key :suki-farm-tractor-manufacturing/entityId))
+
+  (relation :suki-farm-tractor-manufacturing/chassisHasCab
+    (:from :suki-farm-tractor-manufacturing/ChassisAttestation)
+    (:to :suki-farm-tractor-manufacturing/CabAttestation)
+    (:foreign-key :suki-farm-tractor-manufacturing/entityId))
+
+  (relation :suki-farm-tractor-manufacturing/powertrainHasEmissionsAudit
+    (:from :suki-farm-tractor-manufacturing/PowertrainAttestation)
+    (:to :suki-farm-tractor-manufacturing/EmissionsAuditRecord)
+    (:foreign-key :suki-farm-tractor-manufacturing/entityId))
+
+  (relation :suki-farm-tractor-manufacturing/chassisHasFieldTest
+    (:from :suki-farm-tractor-manufacturing/ChassisAttestation)
+    (:to :suki-farm-tractor-manufacturing/FieldTestRecord)
+    (:foreign-key :suki-farm-tractor-manufacturing/entityId))
+
+  (relation :suki-farm-tractor-manufacturing/fieldTestHasSilenReview
+    (:from :suki-farm-tractor-manufacturing/FieldTestRecord)
+    (:to :suki-farm-tractor-manufacturing/SilenSukiReview)
+    (:foreign-key :suki-farm-tractor-manufacturing/entityId))
+
+  (action :suki-farm-tractor-manufacturing/certify-chassis-attestation
+    (:target :suki-farm-tractor-manufacturing/ChassisAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp."))
+
+  (action :suki-farm-tractor-manufacturing/certify-powertrain-attestation
+    (:target :suki-farm-tractor-manufacturing/PowertrainAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false."))
+
+  (action :suki-farm-tractor-manufacturing/record-field-test-result
+    (:target :suki-farm-tractor-manufacturing/FieldTestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria."))
+
+  (action :suki-farm-tractor-manufacturing/complete-silen-suki-review
+    (:target :suki-farm-tractor-manufacturing/SilenSukiReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified."))
+
+  (action :suki-farm-tractor-manufacturing/flag-emissions-audit-failure
+    (:target :suki-farm-tractor-manufacturing/EmissionsAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow."))
+
+  (action :suki-farm-tractor-manufacturing/certify-cab-attestation
+    (:target :suki-farm-tractor-manufacturing/CabAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Certifies a cab assembly attestation, verifying ergonomic fit and confirming zero surveillance hardware integration. Rejects if hasSurveillanceHardware is true."))
+
+)

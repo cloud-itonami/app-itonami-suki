@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-suki-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSuki",
+  "ontologySha256": "dcbb37377d90ada3cbaf480e7a8879226ed6310ab7ab0ca7d0fe1a43701adf7d",
+  "ontologyMetadataSha256": "0e05e58aef966891334a7bb106375d027a2e7dc87b5df5033fd85983dcfab4a9",
+  "sdkTreeSha256": "1584ba06e63bb1d2c85b18b5dc813df0db2c11beebab270696ce18c8d5632e22",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4a86f6668ecf7bd36d5b57ebafbdcbe965c1b696b5d5d0b7ac0ca1424fe86cdb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "59f118d6d2a2f9be8f0344d04d6087c08b235301b9e47bf1b3c9ef895014f78d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "127a5cc8d5e857a51f077dd970d62eb08c17947ac8ef34cd59dfa4c73d65552d"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyCabAttestation.ts",
+      "sha256": "be86c8b5f6732247398ef5ebd33ddde7146d69768ac118206974ff5e8174df5b"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyChassisAttestation.ts",
+      "sha256": "28a3ef27da4dbb48382b2264a4f93e8faac5c9cd58922807c8b031f357665f99"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyPowertrainAttestation.ts",
+      "sha256": "93aba037cc7b5c1e5b3cd073b1b8f8daf1c0ed9f42c9eed230a6f15c5f7a421e"
+    },
+    {
+      "path": "sdk/ontology/actions/completeSilenSukiReview.ts",
+      "sha256": "2532f09ca14d37f616e7e4a41c939aeefa735dc0dd247a875c78a0aec4a6e47e"
+    },
+    {
+      "path": "sdk/ontology/actions/flagEmissionsAuditFailure.ts",
+      "sha256": "5e102e9b183828b6d5baed7182573b3f2843ada64449d306cfaf9804e1577333"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFieldTestResult.ts",
+      "sha256": "631fac12574528936a61c188169ff0c568884cf3892b214c370216596e180f4e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "53c645b78f59c756021ca517f285847afc9229e431bc9a63d81c5fd3dbba409d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "85d5ef9b2be50baeb0254afb5d39c84de5495f081a897440b84a75c33b37db91"
+    },
+    {
+      "path": "sdk/ontology/objects/CabAttestation.ts",
+      "sha256": "16b74bec2720d5f24cd02da315583d4990ed1430dc0140b4d8df5929dff069b7"
+    },
+    {
+      "path": "sdk/ontology/objects/ChassisAttestation.ts",
+      "sha256": "cebc97b0f5a1761e5dbd65dcaf59927bfc1f62ed5dc3a4c29256b0ff3f15fa05"
+    },
+    {
+      "path": "sdk/ontology/objects/EmissionsAuditRecord.ts",
+      "sha256": "2ae1b4ec9dae4d6c22636360fd0f5333dcaf582d3ac18ae9ab31a96dc34e0fc1"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldTestRecord.ts",
+      "sha256": "45d5c4d373dca603bae39117dc3cbc5a92f5c82dfb931311c1edfe05fedf438f"
+    },
+    {
+      "path": "sdk/ontology/objects/PowertrainAttestation.ts",
+      "sha256": "66c85907ab1c78bb51ee5780f0f201890fcdad1ca0ef8a3dcfb32d6f514ca37a"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenSukiReview.ts",
+      "sha256": "367fdb4db0795e78a6f7db65e7f0c677a74468434dfef0631b671b1de9f94573"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
