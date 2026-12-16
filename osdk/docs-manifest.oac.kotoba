@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-suki
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.sukifarmtractormanufacturing.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-suki")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 14950)
+    (:md/sha256 "88d16ddac372abc18b1a616c9bf817022102d5149cf0ce23b366bffc2ac7a4be"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2387)
+    (:md/sha256 "3b2e9d31aad42edb513e714fc1da8f206a354b3ca8b46cddc1aa94d26ddb1169"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 12469)
+    (:md/sha256 "cab16c56d652b5cd367a651e24d141ebec079ed9b0a2a528d2e5e9ccb252bdd0"))
+
+)

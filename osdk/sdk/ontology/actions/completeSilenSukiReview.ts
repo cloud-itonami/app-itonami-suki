@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeSilenSukiReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -21,12 +27,6 @@ export namespace completeSilenSukiReview {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    emissionsAuditPassed: {
-      displayName: 'EmissionsAuditPassed';
-      multiplicity: false;
-      nullable: true;
       type: 'boolean';
     };
     entityId: {
@@ -47,17 +47,23 @@ export namespace completeSilenSukiReview {
       nullable: false;
       type: 'string';
     };
-    hitchPtoCompatible: {
-      displayName: 'HitchPtoCompatible';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    paintQualityScore: {
-      displayName: 'PaintQualityScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    reviewApproved: {
+      displayName: 'ReviewApproved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     reviewDate: {
       displayName: 'ReviewDate';
@@ -65,10 +71,16 @@ export namespace completeSilenSukiReview {
       nullable: false;
       type: 'timestamp';
     };
-    reviewerNotes: {
-      displayName: 'ReviewerNotes';
+    reviewerName: {
+      displayName: 'ReviewerName';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
+      type: 'string';
+    };
+    tractorSerialNumber: {
+      displayName: 'TractorSerialNumber';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +98,14 @@ export namespace completeSilenSukiReview {
   };
 
   /**
-   * Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified.
+   * Completes the final artisan review for a farm tractor, approving or rejecting release to the mitsuho operator-side actor.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly emissionsAuditPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +113,17 @@ export namespace completeSilenSukiReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hitchPtoCompatible: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly paintQualityScore: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly reviewDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly reviewerNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly reviewerName: ActionParam.PrimitiveType<'string'>;
+
+    readonly tractorSerialNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace completeSilenSukiReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified.
+     * Completes the final artisan review for a farm tractor, approving or rejecting release to the mitsuho operator-side actor.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeSilenSukiReview.Params,
@@ -132,30 +148,32 @@ export namespace completeSilenSukiReview {
 }
 
 /**
- * Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified.
+ * Completes the final artisan review for a farm tractor, approving or rejecting release to the mitsuho operator-side actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [emissionsAuditPassed]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hitchPtoCompatible
- * @param {ActionParam.PrimitiveType<"integer">} paintQualityScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reviewApproved]
  * @param {ActionParam.PrimitiveType<"timestamp">} reviewDate
- * @param {ActionParam.PrimitiveType<"string">} [reviewerNotes]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerName
+ * @param {ActionParam.PrimitiveType<"string">} tractorSerialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeSilenSukiReview extends ActionDefinition<completeSilenSukiReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeSilenSukiReview';
-    description: 'Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified.';
-    displayName: 'Complete Silen Suki Review';
+    description: 'Completes the final artisan review for a farm tractor, approving or rejecting release to the mitsuho operator-side actor.';
+    displayName: 'Complete Silen-Suki Review';
     modifiedEntities: {
       SilenSukiReview: {
         created: true;

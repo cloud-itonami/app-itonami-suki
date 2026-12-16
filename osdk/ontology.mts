@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,143 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-suki under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objChassisAttestation = defineObject({
-  apiName: "ChassisAttestation",
-  displayName: "Chassis Attestation",
-  pluralDisplayName: "Chassis Attestations",
-  description: "Attestation record for a completed tractor chassis frame, verifying structural integrity and weld quality per ADR-2605261500 R0 manufacturing standards.",
+export const objCabAttestation = defineObject({
+  apiName: "CabAttestation",
+  displayName: "Cab Attestation",
+  pluralDisplayName: "Cab Attestations",
+  description: "Attestation record certifying cab assembly compliance for a farm tractor unit, including ergonomic and safety verification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    chassisSerial: str(),
-    frameGaugeMm: dbl(),
-    weldPassRate: dbl(),
-    attestationTimestamp: ts(),
-    isStructurallyCertified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    tractorSerialNumber: str(),
+    attestationDate: ts(),
+    ergonomicScore: dbl(),
+    safetyCertified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objChassisAttestation = defineObject({
+  apiName: "ChassisAttestation",
+  displayName: "Chassis Attestation",
+  pluralDisplayName: "Chassis Attestations",
+  description: "Attestation record certifying chassis frame integrity, weld quality, and structural load compliance for a farm tractor unit.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    tractorSerialNumber: str(),
+    attestationDate: ts(),
+    weldIntegrityScore: dbl(),
+    loadCapacityKg: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,69 +180,23 @@ export const objPowertrainAttestation = defineObject({
   apiName: "PowertrainAttestation",
   displayName: "Powertrain Attestation",
   pluralDisplayName: "Powertrain Attestations",
-  description: "Attestation for the fossil-fuel-only diesel powertrain assembly, covering engine block, fuel system, and mechanical PTO output — explicitly rejecting DRM ECU and electronic control",
+  description: "Attestation record certifying engine, transmission, and drivetrain assembly compliance for a farm tractor unit.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    engineSerial: str(),
-    ratedHorsepower: int(),
-    fuelSystemType: str(),
-    attestationTimestamp: ts(),
-    hasMechanicalGovernor: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFieldTestRecord = defineObject({
-  apiName: "FieldTestRecord",
-  displayName: "Field Test Record",
-  pluralDisplayName: "Field Test Records",
-  description: "Record of on-farm field testing for a completed tractor unit, documenting operational performance under community-scale farming conditions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    testDate: ts(),
-    fieldAreaHectares: dbl(),
-    plowDepthCm: dbl(),
-    hoursOperated: dbl(),
-    isFieldTestPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSilenSukiReview = defineObject({
-  apiName: "SilenSukiReview",
-  displayName: "Silen Suki Review",
-  pluralDisplayName: "Silen Suki Reviews",
-  description: "Quality review record for a completed tractor unit, covering paint finish, electrical ECU-free diagnostics, hitch PTO compatibility, and emissions audit compliance.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reviewDate: ts(),
-    paintQualityScore: int(),
-    hitchPtoCompatible: bool(),
-    emissionsAuditPassed: bool(),
-    reviewerNotes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    tractorSerialNumber: str(),
+    attestationDate: ts(),
+    engineDisplacementCc: int(),
+    torqueOutputNm: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,176 +206,273 @@ export const objEmissionsAuditRecord = defineObject({
   apiName: "EmissionsAuditRecord",
   displayName: "Emissions Audit Record",
   pluralDisplayName: "Emissions Audit Records",
-  description: "Audit record documenting emissions compliance for a tractor unit, verifying fossil-fuel-only powertrain output against community-scale farming emission thresholds.",
+  description: "Audit record tracking emissions compliance testing and regulatory certification status for a farm tractor unit.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    tractorSerialNumber: str(),
     auditDate: ts(),
-    noxEmissionGperHour: dbl(),
-    pmEmissionGperHour: dbl(),
-    isAuditCompliant: bool(),
-    auditorSignature: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    noxEmissionLevel: dbl(),
+    particulateEmissionLevel: dbl(),
+    auditPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCabAttestation = defineObject({
-  apiName: "CabAttestation",
-  displayName: "Cab Attestation",
-  pluralDisplayName: "Cab Attestations",
-  description: "Attestation record for the operator cab assembly, verifying ergonomic fit, visibility, and absence of surveillance hardware integration per the suki manufacturing methodology.",
+export const objFieldTestRecord = defineObject({
+  apiName: "FieldTestRecord",
+  displayName: "Field Test Record",
+  pluralDisplayName: "Field Test Records",
+  description: "Record of on-field operational testing including tilling, plowing, and PTO performance verification for a farm tractor unit.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    cabSerial: str(),
-    visibilityAngleDeg: dbl(),
-    hasSurveillanceHardware: bool(),
-    attestationTimestamp: ts(),
-    ergonomicPass: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    tractorSerialNumber: str(),
+    testDate: ts(),
+    tillingDepthCm: dbl(),
+    plowingEfficiencyScore: dbl(),
+    testPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkChassisHasPowertrain = defineLink({
-  apiName: "chassisHasPowertrain",
-  one: {
-    object: objChassisAttestation,
-    metadata: {
-      apiName: "powertrainRecords",
-      displayName: "powertrainRecords",
-      pluralDisplayName: "powertrainRecords",
-      visibility: "NORMAL",
-    },
+export const objSilenSukiReview = defineObject({
+  apiName: "SilenSukiReview",
+  displayName: "Silen-Suki Review",
+  pluralDisplayName: "Silen-Suki Reviews",
+  description: "Final artisan review record certifying a completed farm tractor for release to the mitsuho operator-side actor.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    tractorSerialNumber: str(),
+    reviewDate: ts(),
+    reviewerName: str(),
+    reviewApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objPowertrainAttestation,
-    metadata: {
-      apiName: "chassisRecord",
-      displayName: "chassisRecord",
-      pluralDisplayName: "chassisRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkChassisHasCab = defineLink({
-  apiName: "chassisHasCab",
+export const linkCabAttestationForTractor = defineLink({
+  apiName: "cabAttestationForTractor",
   one: {
-    object: objChassisAttestation,
-    metadata: {
-      apiName: "cabRecords",
-      displayName: "cabRecords",
-      pluralDisplayName: "cabRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objCabAttestation,
     metadata: {
-      apiName: "chassisRecord",
-      displayName: "chassisRecord",
-      pluralDisplayName: "chassisRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPowertrainHasEmissionsAudit = defineLink({
-  apiName: "powertrainHasEmissionsAudit",
-  one: {
-    object: objPowertrainAttestation,
-    metadata: {
-      apiName: "emissionsAuditRecords",
-      displayName: "emissionsAuditRecords",
-      pluralDisplayName: "emissionsAuditRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEmissionsAuditRecord,
-    metadata: {
-      apiName: "powertrainRecord",
-      displayName: "powertrainRecord",
-      pluralDisplayName: "powertrainRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkChassisHasFieldTest = defineLink({
-  apiName: "chassisHasFieldTest",
-  one: {
-    object: objChassisAttestation,
-    metadata: {
-      apiName: "fieldTestRecords",
-      displayName: "fieldTestRecords",
-      pluralDisplayName: "fieldTestRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFieldTestRecord,
-    metadata: {
-      apiName: "chassisRecord",
-      displayName: "chassisRecord",
-      pluralDisplayName: "chassisRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFieldTestHasSilenReview = defineLink({
-  apiName: "fieldTestHasSilenReview",
-  one: {
-    object: objFieldTestRecord,
-    metadata: {
-      apiName: "silenReviewRecords",
-      displayName: "silenReviewRecords",
-      pluralDisplayName: "silenReviewRecords",
+      apiName: "cabAttestations",
+      displayName: "cabAttestations",
+      pluralDisplayName: "cabAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSilenSukiReview,
     metadata: {
-      apiName: "fieldTestRecord",
-      displayName: "fieldTestRecord",
-      pluralDisplayName: "fieldTestRecord",
+      apiName: "silenSukiReview",
+      displayName: "silenSukiReview",
+      pluralDisplayName: "silenSukiReview",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkChassisAttestationForTractor = defineLink({
+  apiName: "chassisAttestationForTractor",
+  one: {
+    object: objChassisAttestation,
+    metadata: {
+      apiName: "chassisAttestations",
+      displayName: "chassisAttestations",
+      pluralDisplayName: "chassisAttestations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSilenSukiReview,
+    metadata: {
+      apiName: "silenSukiReviewRef2",
+      displayName: "silenSukiReviewRef2",
+      pluralDisplayName: "silenSukiReviewRef2",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPowertrainAttestationForTractor = defineLink({
+  apiName: "powertrainAttestationForTractor",
+  one: {
+    object: objPowertrainAttestation,
+    metadata: {
+      apiName: "powertrainAttestations",
+      displayName: "powertrainAttestations",
+      pluralDisplayName: "powertrainAttestations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSilenSukiReview,
+    metadata: {
+      apiName: "silenSukiReviewRef3",
+      displayName: "silenSukiReviewRef3",
+      pluralDisplayName: "silenSukiReviewRef3",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkEmissionsAuditForTractor = defineLink({
+  apiName: "emissionsAuditForTractor",
+  one: {
+    object: objEmissionsAuditRecord,
+    metadata: {
+      apiName: "emissionsAudits",
+      displayName: "emissionsAudits",
+      pluralDisplayName: "emissionsAudits",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSilenSukiReview,
+    metadata: {
+      apiName: "silenSukiReviewRef4",
+      displayName: "silenSukiReviewRef4",
+      pluralDisplayName: "silenSukiReviewRef4",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkFieldTestForTractor = defineLink({
+  apiName: "fieldTestForTractor",
+  one: {
+    object: objFieldTestRecord,
+    metadata: {
+      apiName: "fieldTests",
+      displayName: "fieldTests",
+      pluralDisplayName: "fieldTests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSilenSukiReview,
+    metadata: {
+      apiName: "silenSukiReviewRef5",
+      displayName: "silenSukiReviewRef5",
+      pluralDisplayName: "silenSukiReviewRef5",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "sukiFarmTractorManufacturingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "sukiFarmTractorManufacturingGovernedRecords",
+      displayName: "sukiFarmTractorManufacturingGovernedRecords",
+      pluralDisplayName: "sukiFarmTractorManufacturingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCabAttestation,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "sukiFarmTractorManufacturingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "sukiFarmTractorManufacturingDomainItems",
+      displayName: "sukiFarmTractorManufacturingDomainItems",
+      pluralDisplayName: "sukiFarmTractorManufacturingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCabAttestation,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCertifyCabAttestation = defineCreateObjectAction({
+  objectType: objCabAttestation,
+  apiName: "certify-cab-attestation",
+  displayName: "Certify Cab Attestation",
+  description: "Certifies a cab assembly attestation record, validating ergonomic and safety compliance for a farm tractor unit.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    tractorSerialNumber: reqStr(),
+    attestationDate: reqTs(),
+    ergonomicScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionCertifyChassisAttestation = defineCreateObjectAction({
   objectType: objChassisAttestation,
   apiName: "certify-chassis-attestation",
   displayName: "Certify Chassis Attestation",
-  description: "Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp.",
+  description: "Certifies a chassis frame attestation record, validating weld integrity and structural load compliance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    chassisSerial: reqStr(),
-    frameGaugeMm: reqDbl(),
-    weldPassRate: reqDbl(),
+    tractorSerialNumber: reqStr(),
+    attestationDate: reqTs(),
+    weldIntegrityScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,51 +485,13 @@ export const actionCertifyPowertrainAttestation = defineCreateObjectAction({
   objectType: objPowertrainAttestation,
   apiName: "certify-powertrain-attestation",
   displayName: "Certify Powertrain Attestation",
-  description: "Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false.",
+  description: "Certifies a powertrain attestation record, validating engine, transmission, and drivetrain assembly compliance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    engineSerial: reqStr(),
-    ratedHorsepower: reqInt(),
-    fuelSystemType: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordFieldTestResult = defineCreateObjectAction({
-  objectType: objFieldTestRecord,
-  apiName: "record-field-test-result",
-  displayName: "Record Field Test Result",
-  description: "Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    testDate: reqTs(),
-    fieldAreaHectares: reqDbl(),
-    plowDepthCm: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCompleteSilenSukiReview = defineCreateObjectAction({
-  objectType: objSilenSukiReview,
-  apiName: "complete-silen-suki-review",
-  displayName: "Complete Silen Suki Review",
-  description: "Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reviewDate: reqTs(),
-    paintQualityScore: reqInt(),
-    hitchPtoCompatible: reqBool(),
+    tractorSerialNumber: reqStr(),
+    attestationDate: reqTs(),
+    engineDisplacementCc: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +504,13 @@ export const actionFlagEmissionsAuditFailure = defineCreateObjectAction({
   objectType: objEmissionsAuditRecord,
   apiName: "flag-emissions-audit-failure",
   displayName: "Flag Emissions Audit Failure",
-  description: "Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow.",
+  description: "Flags an emissions audit record as failed when NOx or particulate levels exceed regulatory thresholds.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    tractorSerialNumber: reqStr(),
     auditDate: reqTs(),
-    noxEmissionGperHour: reqDbl(),
-    pmEmissionGperHour: reqDbl(),
+    noxEmissionLevel: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -434,17 +519,36 @@ export const actionFlagEmissionsAuditFailure = defineCreateObjectAction({
   },
 });
 
-export const actionCertifyCabAttestation = defineCreateObjectAction({
-  objectType: objCabAttestation,
-  apiName: "certify-cab-attestation",
-  displayName: "Certify Cab Attestation",
-  description: "Certifies a cab assembly attestation, verifying ergonomic fit and confirming zero surveillance hardware integration. Rejects if hasSurveillanceHardware is true.",
+export const actionRecordFieldTestResult = defineCreateObjectAction({
+  objectType: objFieldTestRecord,
+  apiName: "record-field-test-result",
+  displayName: "Record Field Test Result",
+  description: "Records the outcome of an on-field operational test including tilling depth and plowing efficiency metrics.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    cabSerial: reqStr(),
-    visibilityAngleDeg: reqDbl(),
-    hasSurveillanceHardware: reqBool(),
+    tractorSerialNumber: reqStr(),
+    testDate: reqTs(),
+    tillingDepthCm: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteSilenSukiReview = defineCreateObjectAction({
+  objectType: objSilenSukiReview,
+  apiName: "complete-silen-suki-review",
+  displayName: "Complete Silen-Suki Review",
+  description: "Completes the final artisan review for a farm tractor, approving or rejecting release to the mitsuho operator-side actor.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    tractorSerialNumber: reqStr(),
+    reviewDate: reqTs(),
+    reviewerName: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

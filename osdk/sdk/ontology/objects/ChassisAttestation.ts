@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PowertrainAttestation } from './PowertrainAttestation.js';
-import type { CabAttestation } from './CabAttestation.js';
-import type { FieldTestRecord } from './FieldTestRecord.js';
+import type { SilenSukiReview } from './SilenSukiReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +17,38 @@ import type {
 
 export namespace ChassisAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'chassisSerial'
+    | 'attestationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameGaugeMm'
     | 'governanceStatus'
-    | 'isStructurallyCertified'
+    | 'loadCapacityKg'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tractorSerialNumber'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weldPassRate';
+    | 'weldIntegrityScore';
 
   export interface Links {
-    readonly cabRecords: CabAttestation.ObjectSet;
-    readonly fieldTestRecords: FieldTestRecord.ObjectSet;
-    readonly powertrainRecords: PowertrainAttestation.ObjectSet;
+    readonly chassisAttestations: SilenSukiReview.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestationDate'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChassisSerial'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chassisSerial: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +76,33 @@ export namespace ChassisAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FrameGaugeMm'
-     */
-    readonly frameGaugeMm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsStructurallyCertified'
+     *   display name: 'LoadCapacityKg'
      */
-    readonly isStructurallyCertified: $PropType['boolean'] | undefined;
+    readonly loadCapacityKg: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TractorSerialNumber'
+     */
+    readonly tractorSerialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,9 +118,9 @@ export namespace ChassisAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'WeldPassRate'
+     *   display name: 'WeldIntegrityScore'
      */
-    readonly weldPassRate: $PropType['double'] | undefined;
+    readonly weldIntegrityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +151,7 @@ export interface ChassisAttestation extends $ObjectTypeDefinition {
     strictProps: ChassisAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChassisAttestation';
-    description: 'Attestation record for a completed tractor chassis frame, verifying structural integrity and weld quality per ADR-2605261500 R0 manufacturing standards.';
+    description: 'Attestation record certifying chassis frame integrity, weld quality, and structural load compliance for a farm tractor unit.';
     displayName: 'Chassis Attestation';
     icon: {
       type: 'blueprint';
@@ -150,15 +160,13 @@ export interface ChassisAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cabRecords: $ObjectMetadata.Link<CabAttestation, true>;
-      fieldTestRecords: $ObjectMetadata.Link<FieldTestRecord, true>;
-      powertrainRecords: $ObjectMetadata.Link<PowertrainAttestation, true>;
+      chassisAttestations: $ObjectMetadata.Link<SilenSukiReview, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +175,15 @@ export interface ChassisAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestationDate'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChassisSerial'
+       *   display name: 'CanonicalTargetId'
        */
-      chassisSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +211,33 @@ export interface ChassisAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameGaugeMm'
-       */
-      frameGaugeMm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsStructurallyCertified'
+       *   display name: 'LoadCapacityKg'
        */
-      isStructurallyCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      loadCapacityKg: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TractorSerialNumber'
+       */
+      tractorSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,9 +253,9 @@ export interface ChassisAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeldPassRate'
+       *   display name: 'WeldIntegrityScore'
        */
-      weldPassRate: $PropertyDef<'double', 'nullable', 'single'>;
+      weldIntegrityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.ChassisAttestation';
     status: 'ACTIVE';

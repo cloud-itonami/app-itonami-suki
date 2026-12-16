@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFieldTestResult {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,41 +41,53 @@ export namespace recordFieldTestResult {
       nullable: false;
       type: 'string';
     };
-    fieldAreaHectares: {
-      displayName: 'FieldAreaHectares';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hoursOperated: {
-      displayName: 'HoursOperated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    plowingEfficiencyScore: {
+      displayName: 'PlowingEfficiencyScore';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    isFieldTestPassed: {
-      displayName: 'IsFieldTestPassed';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    plowDepthCm: {
-      displayName: 'PlowDepthCm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'string';
     };
     testDate: {
       displayName: 'TestDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    testPassed: {
+      displayName: 'TestPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    tillingDepthCm: {
+      displayName: 'TillingDepthCm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    tractorSerialNumber: {
+      displayName: 'TractorSerialNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace recordFieldTestResult {
   };
 
   /**
-   * Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria.
+   * Records the outcome of an on-field operational test including tilling depth and plowing efficiency metrics.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +117,21 @@ export namespace recordFieldTestResult {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldAreaHectares: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hoursOperated?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isFieldTestPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly plowingEfficiencyScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly plowDepthCm: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly testDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly testPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly tillingDepthCm: ActionParam.PrimitiveType<'double'>;
+
+    readonly tractorSerialNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordFieldTestResult {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria.
+     * Records the outcome of an on-field operational test including tilling depth and plowing efficiency metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordFieldTestResult.Params,
@@ -132,29 +156,32 @@ export namespace recordFieldTestResult {
 }
 
 /**
- * Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria.
+ * Records the outcome of an on-field operational test including tilling depth and plowing efficiency metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} fieldAreaHectares
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [hoursOperated]
- * @param {ActionParam.PrimitiveType<"boolean">} [isFieldTestPassed]
- * @param {ActionParam.PrimitiveType<"double">} plowDepthCm
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [plowingEfficiencyScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} testDate
+ * @param {ActionParam.PrimitiveType<"boolean">} [testPassed]
+ * @param {ActionParam.PrimitiveType<"double">} tillingDepthCm
+ * @param {ActionParam.PrimitiveType<"string">} tractorSerialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordFieldTestResult extends ActionDefinition<recordFieldTestResult.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordFieldTestResult';
-    description: 'Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria.';
+    description: 'Records the outcome of an on-field operational test including tilling depth and plowing efficiency metrics.';
     displayName: 'Record Field Test Result';
     modifiedEntities: {
       FieldTestRecord: {

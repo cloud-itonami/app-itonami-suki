@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChassisAttestation } from './ChassisAttestation.js';
 import type { SilenSukiReview } from './SilenSukiReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +17,33 @@ import type {
 
 export namespace FieldTestRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fieldAreaHectares'
     | 'governanceStatus'
-    | 'hoursOperated'
-    | 'isFieldTestPassed'
-    | 'plowDepthCm'
+    | 'ontologyVerificationState'
+    | 'plowingEfficiencyScore'
+    | 'repositoryAnchorId'
     | 'testDate'
+    | 'testPassed'
+    | 'tillingDepthCm'
+    | 'tractorSerialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly chassisRecord: $SingleLinkAccessor<ChassisAttestation>;
-    readonly silenReviewRecords: SilenSukiReview.ObjectSet;
+    readonly fieldTests: SilenSukiReview.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,39 +71,51 @@ export namespace FieldTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FieldAreaHectares'
-     */
-    readonly fieldAreaHectares: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HoursOperated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hoursOperated: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFieldTestPassed'
+     *   display name: 'PlowingEfficiencyScore'
      */
-    readonly isFieldTestPassed: $PropType['boolean'] | undefined;
+    readonly plowingEfficiencyScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlowDepthCm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plowDepthCm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TestDate'
      */
     readonly testDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestPassed'
+     */
+    readonly testPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TillingDepthCm'
+     */
+    readonly tillingDepthCm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TractorSerialNumber'
+     */
+    readonly tractorSerialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface FieldTestRecord extends $ObjectTypeDefinition {
     strictProps: FieldTestRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FieldTestRecord';
-    description: 'Record of on-farm field testing for a completed tractor unit, documenting operational performance under community-scale farming conditions.';
+    description: 'Record of on-field operational testing including tilling, plowing, and PTO performance verification for a farm tractor unit.';
     displayName: 'Field Test Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface FieldTestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chassisRecord: $ObjectMetadata.Link<ChassisAttestation, false>;
-      silenReviewRecords: $ObjectMetadata.Link<SilenSukiReview, true>;
+      fieldTests: $ObjectMetadata.Link<SilenSukiReview, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +212,51 @@ export interface FieldTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FieldAreaHectares'
-       */
-      fieldAreaHectares: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HoursOperated'
+       *   display name: 'OntologyVerificationState'
        */
-      hoursOperated: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFieldTestPassed'
+       *   display name: 'PlowingEfficiencyScore'
        */
-      isFieldTestPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      plowingEfficiencyScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlowDepthCm'
+       *   display name: 'RepositoryAnchorId'
        */
-      plowDepthCm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TestDate'
        */
       testDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestPassed'
+       */
+      testPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TillingDepthCm'
+       */
+      tillingDepthCm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TractorSerialNumber'
+       */
+      tractorSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "certify-cab-attestation": {
       "apiName": "certify-cab-attestation",
-      "description": "Certifies a cab assembly attestation, verifying ergonomic fit and confirming zero surveillance hardware integration. Rejects if hasSurveillanceHardware is true.",
+      "description": "Certifies a cab assembly attestation record, validating ergonomic and safety compliance for a farm tractor unit.",
       "displayName": "Certify Cab Attestation",
       "operations": [
         {
@@ -11,22 +11,22 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
-          "required": false,
+          "displayName": "AttestationDate",
+          "required": true,
           "typeClasses": []
         },
-        "cabSerial": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CabSerial",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -56,13 +56,13 @@
           "required": true,
           "typeClasses": []
         },
-        "ergonomicPass": {
+        "ergonomicScore": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ErgonomicPass",
-          "required": false,
+          "displayName": "ErgonomicScore",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -127,12 +127,39 @@
             }
           }
         },
-        "hasSurveillanceHardware": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "safetyCertified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasSurveillanceHardware",
+          "displayName": "SafetyCertified",
+          "required": false,
+          "typeClasses": []
+        },
+        "tractorSerialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TractorSerialNumber",
           "required": true,
           "typeClasses": []
         },
@@ -151,15 +178,6 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "visibilityAngleDeg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "VisibilityAngleDeg",
           "required": true,
           "typeClasses": []
         }
@@ -169,7 +187,7 @@
     },
     "certify-chassis-attestation": {
       "apiName": "certify-chassis-attestation",
-      "description": "Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp.",
+      "description": "Certifies a chassis frame attestation record, validating weld integrity and structural load compliance.",
       "displayName": "Certify Chassis Attestation",
       "operations": [
         {
@@ -178,22 +196,22 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
-          "required": false,
+          "displayName": "AttestationDate",
+          "required": true,
           "typeClasses": []
         },
-        "chassisSerial": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChassisSerial",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -250,15 +268,6 @@
             }
           }
         },
-        "frameGaugeMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FrameGaugeMm",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -294,13 +303,40 @@
             }
           }
         },
-        "isStructurallyCertified": {
+        "loadCapacityKg": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsStructurallyCertified",
+          "displayName": "LoadCapacityKg",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tractorSerialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TractorSerialNumber",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -321,12 +357,12 @@
           "required": true,
           "typeClasses": []
         },
-        "weldPassRate": {
+        "weldIntegrityScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "WeldPassRate",
+          "displayName": "WeldIntegrityScore",
           "required": true,
           "typeClasses": []
         }
@@ -336,7 +372,7 @@
     },
     "certify-powertrain-attestation": {
       "apiName": "certify-powertrain-attestation",
-      "description": "Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false.",
+      "description": "Certifies a powertrain attestation record, validating engine, transmission, and drivetrain assembly compliance.",
       "displayName": "Certify Powertrain Attestation",
       "operations": [
         {
@@ -345,12 +381,21 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
+          "displayName": "AttestationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -372,12 +417,12 @@
           "required": true,
           "typeClasses": []
         },
-        "engineSerial": {
+        "engineDisplacementCc": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "EngineSerial",
+          "displayName": "EngineDisplacementCc",
           "required": true,
           "typeClasses": []
         },
@@ -417,15 +462,6 @@
             }
           }
         },
-        "fuelSystemType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FuelSystemType",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -461,21 +497,39 @@
             }
           }
         },
-        "hasMechanicalGovernor": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HasMechanicalGovernor",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "ratedHorsepower": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RatedHorsepower",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "torqueOutputNm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TorqueOutputNm",
+          "required": false,
+          "typeClasses": []
+        },
+        "tractorSerialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TractorSerialNumber",
           "required": true,
           "typeClasses": []
         },
@@ -503,8 +557,8 @@
     },
     "complete-silen-suki-review": {
       "apiName": "complete-silen-suki-review",
-      "description": "Finalizes a quality review by recording paint quality score, hitch PTO compatibility, and emissions audit pass status. Requires all linked attestation records to be certified.",
-      "displayName": "Complete Silen Suki Review",
+      "description": "Completes the final artisan review for a farm tractor, approving or rejecting release to the mitsuho operator-side actor.",
+      "displayName": "Complete Silen-Suki Review",
       "operations": [
         {
           "objectTypeApiName": "SilenSukiReview",
@@ -512,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -528,15 +591,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "emissionsAuditPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EmissionsAuditPassed",
-          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -610,22 +664,31 @@
             }
           }
         },
-        "hitchPtoCompatible": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HitchPtoCompatible",
-          "required": true,
-          "typeClasses": []
-        },
-        "paintQualityScore": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PaintQualityScore",
-          "required": true,
+          "displayName": "ReviewApproved",
+          "required": false,
           "typeClasses": []
         },
         "reviewDate": {
@@ -637,13 +700,22 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewerNotes": {
+        "reviewerName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerNotes",
-          "required": false,
+          "displayName": "ReviewerName",
+          "required": true,
+          "typeClasses": []
+        },
+        "tractorSerialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TractorSerialNumber",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +742,7 @@
     },
     "flag-emissions-audit-failure": {
       "apiName": "flag-emissions-audit-failure",
-      "description": "Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow.",
+      "description": "Flags an emissions audit record as failed when NOx or particulate levels exceed regulatory thresholds.",
       "displayName": "Flag Emissions Audit Failure",
       "operations": [
         {
@@ -688,12 +760,21 @@
           "required": true,
           "typeClasses": []
         },
-        "auditorSignature": {
+        "auditPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AuditPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditorSignature",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -786,30 +867,48 @@
             }
           }
         },
-        "isAuditCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAuditCompliant",
-          "required": false,
-          "typeClasses": []
-        },
-        "noxEmissionGperHour": {
+        "noxEmissionLevel": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NoxEmissionGperHour",
+          "displayName": "NoxEmissionLevel",
           "required": true,
           "typeClasses": []
         },
-        "pmEmissionGperHour": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "particulateEmissionLevel": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PmEmissionGperHour",
+          "displayName": "ParticulateEmissionLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tractorSerialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TractorSerialNumber",
           "required": true,
           "typeClasses": []
         },
@@ -837,7 +936,7 @@
     },
     "record-field-test-result": {
       "apiName": "record-field-test-result",
-      "description": "Updates a field test record with operational results including plow depth, hours operated, and pass/fail determination based on community-scale farming criteria.",
+      "description": "Records the outcome of an on-field operational test including tilling depth and plowing efficiency metrics.",
       "displayName": "Record Field Test Result",
       "operations": [
         {
@@ -846,6 +945,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -900,15 +1008,6 @@
             }
           }
         },
-        "fieldAreaHectares": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FieldAreaHectares",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -944,31 +1043,31 @@
             }
           }
         },
-        "hoursOperated": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "plowingEfficiencyScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "HoursOperated",
+          "displayName": "PlowingEfficiencyScore",
           "required": false,
           "typeClasses": []
         },
-        "isFieldTestPassed": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsFieldTestPassed",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "plowDepthCm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PlowDepthCm",
-          "required": true,
           "typeClasses": []
         },
         "testDate": {
@@ -977,6 +1076,33 @@
           },
           "description": "",
           "displayName": "TestDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "testPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "TestPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "tillingDepthCm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TillingDepthCm",
+          "required": true,
+          "typeClasses": []
+        },
+        "tractorSerialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TractorSerialNumber",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1131,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-suki under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CabAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,12 +1242,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "chassisRecord",
+          "apiName": "cabAttestations",
+          "cardinality": "MANY",
+          "displayName": "cabAttestations",
+          "linkTypeRid": "ri.CabAttestation.cab-attestation-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "SilenSukiReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "chassisRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChassisAttestation.chassis-has-cab.CabAttestation",
-          "objectTypeApiName": "ChassisAttestation",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.suki-farm-tractor-manufacturing-to-repository-anchor.CabAttestation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.suki-farm-tractor-manufacturing-to-canonical-parent.CabAttestation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1137,7 +1272,7 @@
         "aliases": [],
         "apiName": "CabAttestation",
         "datasources": [],
-        "description": "Attestation record for the operator cab assembly, verifying ergonomic fit, visibility, and absence of surveillance hardware integration per the suki manufacturing methodology.",
+        "description": "Attestation record certifying cab assembly compliance for a farm tractor unit, including ergonomic and safety verification.",
         "displayName": "Cab Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1147,24 +1282,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.CabAttestation.attestationTimestamp",
+            "displayName": "AttestationDate",
+            "rid": "ri.CabAttestation.attestationDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cabSerial": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CabSerial",
-            "rid": "ri.CabAttestation.cabSerial",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CabAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1207,12 +1342,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ergonomicPass": {
+          "ergonomicScore": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "ErgonomicPass",
-            "rid": "ri.CabAttestation.ergonomicPass",
+            "displayName": "ErgonomicScore",
+            "rid": "ri.CabAttestation.ergonomicScore",
             "status": {
               "type": "active"
             },
@@ -1243,12 +1378,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasSurveillanceHardware": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CabAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CabAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "safetyCertified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasSurveillanceHardware",
-            "rid": "ri.CabAttestation.hasSurveillanceHardware",
+            "displayName": "SafetyCertified",
+            "rid": "ri.CabAttestation.safetyCertified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tractorSerialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TractorSerialNumber",
+            "rid": "ri.CabAttestation.tractorSerialNumber",
             "status": {
               "type": "active"
             },
@@ -1278,18 +1449,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "visibilityAngleDeg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "VisibilityAngleDeg",
-            "rid": "ri.CabAttestation.visibilityAngleDeg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CabAttestation",
@@ -1301,7 +1460,7 @@
     "ChassisAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,27 +1469,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "powertrainRecords",
+          "apiName": "chassisAttestations",
           "cardinality": "MANY",
-          "displayName": "powertrainRecords",
-          "linkTypeRid": "ri.ChassisAttestation.chassis-has-powertrain.PowertrainAttestation",
-          "objectTypeApiName": "PowertrainAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "cabRecords",
-          "cardinality": "MANY",
-          "displayName": "cabRecords",
-          "linkTypeRid": "ri.ChassisAttestation.chassis-has-cab.CabAttestation",
-          "objectTypeApiName": "CabAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "fieldTestRecords",
-          "cardinality": "MANY",
-          "displayName": "fieldTestRecords",
-          "linkTypeRid": "ri.ChassisAttestation.chassis-has-field-test.FieldTestRecord",
-          "objectTypeApiName": "FieldTestRecord",
+          "displayName": "chassisAttestations",
+          "linkTypeRid": "ri.ChassisAttestation.chassis-attestation-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "SilenSukiReview",
           "status": "ACTIVE"
         }
       ],
@@ -1338,7 +1481,7 @@
         "aliases": [],
         "apiName": "ChassisAttestation",
         "datasources": [],
-        "description": "Attestation record for a completed tractor chassis frame, verifying structural integrity and weld quality per ADR-2605261500 R0 manufacturing standards.",
+        "description": "Attestation record certifying chassis frame integrity, weld quality, and structural load compliance for a farm tractor unit.",
         "displayName": "Chassis Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1348,24 +1491,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.ChassisAttestation.attestationTimestamp",
+            "displayName": "AttestationDate",
+            "rid": "ri.ChassisAttestation.attestationDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chassisSerial": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChassisSerial",
-            "rid": "ri.ChassisAttestation.chassisSerial",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChassisAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1420,18 +1563,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameGaugeMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FrameGaugeMm",
-            "rid": "ri.ChassisAttestation.frameGaugeMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1444,12 +1575,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStructurallyCertified": {
+          "loadCapacityKg": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsStructurallyCertified",
-            "rid": "ri.ChassisAttestation.isStructurallyCertified",
+            "displayName": "LoadCapacityKg",
+            "rid": "ri.ChassisAttestation.loadCapacityKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChassisAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChassisAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tractorSerialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TractorSerialNumber",
+            "rid": "ri.ChassisAttestation.tractorSerialNumber",
             "status": {
               "type": "active"
             },
@@ -1480,12 +1647,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "weldPassRate": {
+          "weldIntegrityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "WeldPassRate",
-            "rid": "ri.ChassisAttestation.weldPassRate",
+            "displayName": "WeldIntegrityScore",
+            "rid": "ri.ChassisAttestation.weldIntegrityScore",
             "status": {
               "type": "active"
             },
@@ -1502,7 +1669,7 @@
     "EmissionsAuditRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1511,12 +1678,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "powertrainRecord",
-          "cardinality": "ONE",
-          "displayName": "powertrainRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PowertrainAttestation.powertrain-has-emissions-audit.EmissionsAuditRecord",
-          "objectTypeApiName": "PowertrainAttestation",
+          "apiName": "emissionsAudits",
+          "cardinality": "MANY",
+          "displayName": "emissionsAudits",
+          "linkTypeRid": "ri.EmissionsAuditRecord.emissions-audit-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "SilenSukiReview",
           "status": "ACTIVE"
         }
       ],
@@ -1524,7 +1690,7 @@
         "aliases": [],
         "apiName": "EmissionsAuditRecord",
         "datasources": [],
-        "description": "Audit record documenting emissions compliance for a tractor unit, verifying fossil-fuel-only powertrain output against community-scale farming emission thresholds.",
+        "description": "Audit record tracking emissions compliance testing and regulatory certification status for a farm tractor unit.",
         "displayName": "Emissions Audit Record",
         "icon": {
           "color": "#2D72D2",
@@ -1546,12 +1712,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditorSignature": {
+          "auditPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AuditPassed",
+            "rid": "ri.EmissionsAuditRecord.auditPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuditorSignature",
-            "rid": "ri.EmissionsAuditRecord.auditorSignature",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmissionsAuditRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1618,36 +1796,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAuditCompliant": {
+          "noxEmissionLevel": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsAuditCompliant",
-            "rid": "ri.EmissionsAuditRecord.isAuditCompliant",
+            "displayName": "NoxEmissionLevel",
+            "rid": "ri.EmissionsAuditRecord.noxEmissionLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "noxEmissionGperHour": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "NoxEmissionGperHour",
-            "rid": "ri.EmissionsAuditRecord.noxEmissionGperHour",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmissionsAuditRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pmEmissionGperHour": {
+          "particulateEmissionLevel": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PmEmissionGperHour",
-            "rid": "ri.EmissionsAuditRecord.pmEmissionGperHour",
+            "displayName": "ParticulateEmissionLevel",
+            "rid": "ri.EmissionsAuditRecord.particulateEmissionLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmissionsAuditRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tractorSerialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TractorSerialNumber",
+            "rid": "ri.EmissionsAuditRecord.tractorSerialNumber",
             "status": {
               "type": "active"
             },
@@ -1688,7 +1890,7 @@
     "FieldTestRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1697,19 +1899,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "chassisRecord",
-          "cardinality": "ONE",
-          "displayName": "chassisRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChassisAttestation.chassis-has-field-test.FieldTestRecord",
-          "objectTypeApiName": "ChassisAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "silenReviewRecords",
+          "apiName": "fieldTests",
           "cardinality": "MANY",
-          "displayName": "silenReviewRecords",
-          "linkTypeRid": "ri.FieldTestRecord.field-test-has-silen-review.SilenSukiReview",
+          "displayName": "fieldTests",
+          "linkTypeRid": "ri.FieldTestRecord.field-test-for-tractor.SilenSukiReview",
           "objectTypeApiName": "SilenSukiReview",
           "status": "ACTIVE"
         }
@@ -1718,7 +1911,7 @@
         "aliases": [],
         "apiName": "FieldTestRecord",
         "datasources": [],
-        "description": "Record of on-farm field testing for a completed tractor unit, documenting operational performance under community-scale farming conditions.",
+        "description": "Record of on-field operational testing including tilling, plowing, and PTO performance verification for a farm tractor unit.",
         "displayName": "Field Test Record",
         "icon": {
           "color": "#2D72D2",
@@ -1728,6 +1921,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FieldTestRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1776,18 +1981,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fieldAreaHectares": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FieldAreaHectares",
-            "rid": "ri.FieldTestRecord.fieldAreaHectares",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1800,36 +1993,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hoursOperated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "HoursOperated",
-            "rid": "ri.FieldTestRecord.hoursOperated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FieldTestRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFieldTestPassed": {
+          "plowingEfficiencyScore": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsFieldTestPassed",
-            "rid": "ri.FieldTestRecord.isFieldTestPassed",
+            "displayName": "PlowingEfficiencyScore",
+            "rid": "ri.FieldTestRecord.plowingEfficiencyScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plowDepthCm": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PlowDepthCm",
-            "rid": "ri.FieldTestRecord.plowDepthCm",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FieldTestRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1842,6 +2035,42 @@
             },
             "displayName": "TestDate",
             "rid": "ri.FieldTestRecord.testDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "TestPassed",
+            "rid": "ri.FieldTestRecord.testPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tillingDepthCm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TillingDepthCm",
+            "rid": "ri.FieldTestRecord.tillingDepthCm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tractorSerialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TractorSerialNumber",
+            "rid": "ri.FieldTestRecord.tractorSerialNumber",
             "status": {
               "type": "active"
             },
@@ -1882,7 +2111,7 @@
     "PowertrainAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1891,20 +2120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "chassisRecord",
-          "cardinality": "ONE",
-          "displayName": "chassisRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChassisAttestation.chassis-has-powertrain.PowertrainAttestation",
-          "objectTypeApiName": "ChassisAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "emissionsAuditRecords",
+          "apiName": "powertrainAttestations",
           "cardinality": "MANY",
-          "displayName": "emissionsAuditRecords",
-          "linkTypeRid": "ri.PowertrainAttestation.powertrain-has-emissions-audit.EmissionsAuditRecord",
-          "objectTypeApiName": "EmissionsAuditRecord",
+          "displayName": "powertrainAttestations",
+          "linkTypeRid": "ri.PowertrainAttestation.powertrain-attestation-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "SilenSukiReview",
           "status": "ACTIVE"
         }
       ],
@@ -1912,7 +2132,7 @@
         "aliases": [],
         "apiName": "PowertrainAttestation",
         "datasources": [],
-        "description": "Attestation for the fossil-fuel-only diesel powertrain assembly, covering engine block, fuel system, and mechanical PTO output — explicitly rejecting DRM ECU and electronic control",
+        "description": "Attestation record certifying engine, transmission, and drivetrain assembly compliance for a farm tractor unit.",
         "displayName": "Powertrain Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1922,12 +2142,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.PowertrainAttestation.attestationTimestamp",
+            "displayName": "AttestationDate",
+            "rid": "ri.PowertrainAttestation.attestationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PowertrainAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1958,12 +2190,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engineSerial": {
+          "engineDisplacementCc": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "EngineSerial",
-            "rid": "ri.PowertrainAttestation.engineSerial",
+            "displayName": "EngineDisplacementCc",
+            "rid": "ri.PowertrainAttestation.engineDisplacementCc",
             "status": {
               "type": "active"
             },
@@ -1994,18 +2226,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fuelSystemType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FuelSystemType",
-            "rid": "ri.PowertrainAttestation.fuelSystemType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2018,24 +2238,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasMechanicalGovernor": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "HasMechanicalGovernor",
-            "rid": "ri.PowertrainAttestation.hasMechanicalGovernor",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PowertrainAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ratedHorsepower": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RatedHorsepower",
-            "rid": "ri.PowertrainAttestation.ratedHorsepower",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PowertrainAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "torqueOutputNm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TorqueOutputNm",
+            "rid": "ri.PowertrainAttestation.torqueOutputNm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tractorSerialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TractorSerialNumber",
+            "rid": "ri.PowertrainAttestation.tractorSerialNumber",
             "status": {
               "type": "active"
             },
@@ -2076,7 +2320,7 @@
     "SilenSukiReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2085,11 +2329,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "fieldTestRecord",
+          "apiName": "silenSukiReview",
           "cardinality": "ONE",
-          "displayName": "fieldTestRecord",
+          "displayName": "silenSukiReview",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FieldTestRecord.field-test-has-silen-review.SilenSukiReview",
+          "linkTypeRid": "ri.CabAttestation.cab-attestation-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "CabAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "silenSukiReviewRef2",
+          "cardinality": "ONE",
+          "displayName": "silenSukiReviewRef2",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ChassisAttestation.chassis-attestation-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "ChassisAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "silenSukiReviewRef3",
+          "cardinality": "ONE",
+          "displayName": "silenSukiReviewRef3",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PowertrainAttestation.powertrain-attestation-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "PowertrainAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "silenSukiReviewRef4",
+          "cardinality": "ONE",
+          "displayName": "silenSukiReviewRef4",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmissionsAuditRecord.emissions-audit-for-tractor.SilenSukiReview",
+          "objectTypeApiName": "EmissionsAuditRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "silenSukiReviewRef5",
+          "cardinality": "ONE",
+          "displayName": "silenSukiReviewRef5",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FieldTestRecord.field-test-for-tractor.SilenSukiReview",
           "objectTypeApiName": "FieldTestRecord",
           "status": "ACTIVE"
         }
@@ -2098,8 +2378,8 @@
         "aliases": [],
         "apiName": "SilenSukiReview",
         "datasources": [],
-        "description": "Quality review record for a completed tractor unit, covering paint finish, electrical ECU-free diagnostics, hitch PTO compatibility, and emissions audit compliance.",
-        "displayName": "Silen Suki Review",
+        "description": "Final artisan review record certifying a completed farm tractor for release to the mitsuho operator-side actor.",
+        "displayName": "Silen-Suki Review",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2108,6 +2388,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenSukiReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2126,18 +2418,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SilenSukiReview.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "emissionsAuditPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EmissionsAuditPassed",
-            "rid": "ri.SilenSukiReview.emissionsAuditPassed",
             "status": {
               "type": "active"
             },
@@ -2180,24 +2460,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hitchPtoCompatible": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "HitchPtoCompatible",
-            "rid": "ri.SilenSukiReview.hitchPtoCompatible",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenSukiReview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paintQualityScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PaintQualityScore",
-            "rid": "ri.SilenSukiReview.paintQualityScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenSukiReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ReviewApproved",
+            "rid": "ri.SilenSukiReview.reviewApproved",
             "status": {
               "type": "active"
             },
@@ -2216,12 +2508,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerNotes": {
+          "reviewerName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerNotes",
-            "rid": "ri.SilenSukiReview.reviewerNotes",
+            "displayName": "ReviewerName",
+            "rid": "ri.SilenSukiReview.reviewerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tractorSerialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TractorSerialNumber",
+            "rid": "ri.SilenSukiReview.tractorSerialNumber",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2562,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sukiFarmTractorManufacturingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "sukiFarmTractorManufacturingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.suki-farm-tractor-manufacturing-to-repository-anchor.CabAttestation",
+          "objectTypeApiName": "CabAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sukiFarmTractorManufacturingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "sukiFarmTractorManufacturingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.suki-farm-tractor-manufacturing-to-canonical-parent.CabAttestation",
+          "objectTypeApiName": "CabAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSuki",
-    "description": "Tier-B ontology for religious-corp first-party farm tractor assembly, covering component attestation, chassis build, field testing, and community-scale dealer handoff for the suki manufacturing pipeli",
+    "description": "Governed ontology for artisan farm tractor assembly, attestation certification, emissions auditing, field testing, and silen-suki review workflows within the suki Tier-B manufacturing actor.",
     "displayName": "Suki Farm Tractor Manufacturing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-suki-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

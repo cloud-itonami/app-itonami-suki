@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyChassisAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    chassisSerial: {
-      displayName: 'ChassisSerial';
+    attestationDate: {
+      displayName: 'AttestationDate';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,23 +47,35 @@ export namespace certifyChassisAttestation {
       nullable: false;
       type: 'string';
     };
-    frameGaugeMm: {
-      displayName: 'FrameGaugeMm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isStructurallyCertified: {
-      displayName: 'IsStructurallyCertified';
+    loadCapacityKg: {
+      displayName: 'LoadCapacityKg';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tractorSerialNumber: {
+      displayName: 'TractorSerialNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,8 +89,8 @@ export namespace certifyChassisAttestation {
       nullable: false;
       type: 'string';
     };
-    weldPassRate: {
-      displayName: 'WeldPassRate';
+    weldIntegrityScore: {
+      displayName: 'WeldIntegrityScore';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,12 +98,12 @@ export namespace certifyChassisAttestation {
   };
 
   /**
-   * Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp.
+   * Certifies a chassis frame attestation record, validating weld integrity and structural load compliance.
    */
   export interface Params {
-    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestationDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly chassisSerial: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +113,27 @@ export namespace certifyChassisAttestation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frameGaugeMm: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStructurallyCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly loadCapacityKg?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tractorSerialNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly weldPassRate: ActionParam.PrimitiveType<'double'>;
+    readonly weldIntegrityScore: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp.
+     * Certifies a chassis frame attestation record, validating weld integrity and structural load compliance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyChassisAttestation.Params,
@@ -132,29 +148,31 @@ export namespace certifyChassisAttestation {
 }
 
 /**
- * Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp.
+ * Certifies a chassis frame attestation record, validating weld integrity and structural load compliance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} chassisSerial
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestationDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} frameGaugeMm
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isStructurallyCertified]
+ * @param {ActionParam.PrimitiveType<"integer">} [loadCapacityKg]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tractorSerialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} weldPassRate
+ * @param {ActionParam.PrimitiveType<"double">} weldIntegrityScore
  */
 export interface certifyChassisAttestation extends ActionDefinition<certifyChassisAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyChassisAttestation';
-    description: 'Marks a chassis attestation as structurally certified after all weld NDT inspections pass. Sets isStructurallyCertified to true and records the attestation timestamp.';
+    description: 'Certifies a chassis frame attestation record, validating weld integrity and structural load compliance.';
     displayName: 'Certify Chassis Attestation';
     modifiedEntities: {
       ChassisAttestation: {
