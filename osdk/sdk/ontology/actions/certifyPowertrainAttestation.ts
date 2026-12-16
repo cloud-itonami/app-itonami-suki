@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyPowertrainAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
+    attestationDate: {
+      displayName: 'AttestationDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,11 +35,11 @@ export namespace certifyPowertrainAttestation {
       nullable: false;
       type: 'boolean';
     };
-    engineSerial: {
-      displayName: 'EngineSerial';
+    engineDisplacementCc: {
+      displayName: 'EngineDisplacementCc';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,29 +53,35 @@ export namespace certifyPowertrainAttestation {
       nullable: false;
       type: 'string';
     };
-    fuelSystemType: {
-      displayName: 'FuelSystemType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hasMechanicalGovernor: {
-      displayName: 'HasMechanicalGovernor';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    ratedHorsepower: {
-      displayName: 'RatedHorsepower';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    torqueOutputNm: {
+      displayName: 'TorqueOutputNm';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    tractorSerialNumber: {
+      displayName: 'TractorSerialNumber';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace certifyPowertrainAttestation {
   };
 
   /**
-   * Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false.
+   * Certifies a powertrain attestation record, validating engine, transmission, and drivetrain assembly compliance.
    */
   export interface Params {
-    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly engineSerial: ActionParam.PrimitiveType<'string'>;
+    readonly engineDisplacementCc: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fuelSystemType: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasMechanicalGovernor?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ratedHorsepower: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly torqueOutputNm?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly tractorSerialNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace certifyPowertrainAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false.
+     * Certifies a powertrain attestation record, validating engine, transmission, and drivetrain assembly compliance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyPowertrainAttestation.Params,
@@ -132,29 +148,31 @@ export namespace certifyPowertrainAttestation {
 }
 
 /**
- * Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false.
+ * Certifies a powertrain attestation record, validating engine, transmission, and drivetrain assembly compliance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestationDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} engineSerial
+ * @param {ActionParam.PrimitiveType<"integer">} engineDisplacementCc
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fuelSystemType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasMechanicalGovernor]
- * @param {ActionParam.PrimitiveType<"integer">} ratedHorsepower
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [torqueOutputNm]
+ * @param {ActionParam.PrimitiveType<"string">} tractorSerialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface certifyPowertrainAttestation extends ActionDefinition<certifyPowertrainAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyPowertrainAttestation';
-    description: 'Signs off a powertrain attestation, verifying mechanical governor presence and rated horsepower within Wave 1 bounds (50-200 hp). Rejects if hasMechanicalGovernor is false.';
+    description: 'Certifies a powertrain attestation record, validating engine, transmission, and drivetrain assembly compliance.';
     displayName: 'Certify Powertrain Attestation';
     modifiedEntities: {
       PowertrainAttestation: {

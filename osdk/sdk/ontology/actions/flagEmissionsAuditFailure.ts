@@ -17,8 +17,14 @@ export namespace flagEmissionsAuditFailure {
       nullable: false;
       type: 'timestamp';
     };
-    auditorSignature: {
-      displayName: 'AuditorSignature';
+    auditPassed: {
+      displayName: 'AuditPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,23 +59,35 @@ export namespace flagEmissionsAuditFailure {
       nullable: false;
       type: 'string';
     };
-    isAuditCompliant: {
-      displayName: 'IsAuditCompliant';
+    noxEmissionLevel: {
+      displayName: 'NoxEmissionLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    noxEmissionGperHour: {
-      displayName: 'NoxEmissionGperHour';
+    particulateEmissionLevel: {
+      displayName: 'ParticulateEmissionLevel';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
-    pmEmissionGperHour: {
-      displayName: 'PmEmissionGperHour';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tractorSerialNumber: {
+      displayName: 'TractorSerialNumber';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace flagEmissionsAuditFailure {
   };
 
   /**
-   * Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow.
+   * Flags an emissions audit record as failed when NOx or particulate levels exceed regulatory thresholds.
    */
   export interface Params {
     readonly auditDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly auditorSignature?: ActionParam.PrimitiveType<'string'> | null;
+    readonly auditPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace flagEmissionsAuditFailure {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAuditCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly noxEmissionLevel: ActionParam.PrimitiveType<'double'>;
 
-    readonly noxEmissionGperHour: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pmEmissionGperHour: ActionParam.PrimitiveType<'double'>;
+    readonly particulateEmissionLevel?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tractorSerialNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace flagEmissionsAuditFailure {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow.
+     * Flags an emissions audit record as failed when NOx or particulate levels exceed regulatory thresholds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagEmissionsAuditFailure.Params,
@@ -132,29 +156,32 @@ export namespace flagEmissionsAuditFailure {
 }
 
 /**
- * Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow.
+ * Flags an emissions audit record as failed when NOx or particulate levels exceed regulatory thresholds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} auditDate
- * @param {ActionParam.PrimitiveType<"string">} [auditorSignature]
+ * @param {ActionParam.PrimitiveType<"boolean">} [auditPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAuditCompliant]
- * @param {ActionParam.PrimitiveType<"double">} noxEmissionGperHour
- * @param {ActionParam.PrimitiveType<"double">} pmEmissionGperHour
+ * @param {ActionParam.PrimitiveType<"double">} noxEmissionLevel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [particulateEmissionLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tractorSerialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagEmissionsAuditFailure extends ActionDefinition<flagEmissionsAuditFailure.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagEmissionsAuditFailure';
-    description: 'Marks an emissions audit record as non-compliant when NOx or PM emission rates exceed community-scale farming thresholds, triggering a powertrain rework workflow.';
+    description: 'Flags an emissions audit record as failed when NOx or particulate levels exceed regulatory thresholds.';
     displayName: 'Flag Emissions Audit Failure';
     modifiedEntities: {
       EmissionsAuditRecord: {

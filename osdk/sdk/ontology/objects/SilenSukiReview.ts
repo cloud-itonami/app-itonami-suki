@@ -1,6 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CabAttestation } from './CabAttestation.js';
+import type { ChassisAttestation } from './ChassisAttestation.js';
+import type { PowertrainAttestation } from './PowertrainAttestation.js';
+import type { EmissionsAuditRecord } from './EmissionsAuditRecord.js';
 import type { FieldTestRecord } from './FieldTestRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +21,36 @@ import type {
 
 export namespace SilenSukiReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emissionsAuditPassed'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hitchPtoCompatible'
-    | 'paintQualityScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewApproved'
     | 'reviewDate'
-    | 'reviewerNotes'
+    | 'reviewerName'
+    | 'tractorSerialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fieldTestRecord: $SingleLinkAccessor<FieldTestRecord>;
+    readonly silenSukiReview: $SingleLinkAccessor<CabAttestation>;
+    readonly silenSukiReviewRef2: $SingleLinkAccessor<ChassisAttestation>;
+    readonly silenSukiReviewRef3: $SingleLinkAccessor<PowertrainAttestation>;
+    readonly silenSukiReviewRef4: $SingleLinkAccessor<EmissionsAuditRecord>;
+    readonly silenSukiReviewRef5: $SingleLinkAccessor<FieldTestRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,12 +63,6 @@ export namespace SilenSukiReview {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmissionsAuditPassed'
-     */
-    readonly emissionsAuditPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +84,21 @@ export namespace SilenSukiReview {
     /**
      *   property status: active
      *
-     *   display name: 'HitchPtoCompatible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hitchPtoCompatible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaintQualityScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly paintQualityScore: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewApproved'
+     */
+    readonly reviewApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +108,15 @@ export namespace SilenSukiReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerNotes'
+     *   display name: 'ReviewerName'
      */
-    readonly reviewerNotes: $PropType['string'] | undefined;
+    readonly reviewerName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TractorSerialNumber'
+     */
+    readonly tractorSerialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +159,8 @@ export interface SilenSukiReview extends $ObjectTypeDefinition {
     strictProps: SilenSukiReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenSukiReview';
-    description: 'Quality review record for a completed tractor unit, covering paint finish, electrical ECU-free diagnostics, hitch PTO compatibility, and emissions audit compliance.';
-    displayName: 'Silen Suki Review';
+    description: 'Final artisan review record certifying a completed farm tractor for release to the mitsuho operator-side actor.';
+    displayName: 'Silen-Suki Review';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +168,28 @@ export interface SilenSukiReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fieldTestRecord: $ObjectMetadata.Link<FieldTestRecord, false>;
+      silenSukiReview: $ObjectMetadata.Link<CabAttestation, false>;
+      silenSukiReviewRef2: $ObjectMetadata.Link<ChassisAttestation, false>;
+      silenSukiReviewRef3: $ObjectMetadata.Link<PowertrainAttestation, false>;
+      silenSukiReviewRef4: $ObjectMetadata.Link<EmissionsAuditRecord, false>;
+      silenSukiReviewRef5: $ObjectMetadata.Link<FieldTestRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,12 +202,6 @@ export interface SilenSukiReview extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmissionsAuditPassed'
-       */
-      emissionsAuditPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +223,21 @@ export interface SilenSukiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HitchPtoCompatible'
+       *   display name: 'OntologyVerificationState'
        */
-      hitchPtoCompatible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaintQualityScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      paintQualityScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewApproved'
+       */
+      reviewApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +247,15 @@ export interface SilenSukiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerNotes'
+       *   display name: 'ReviewerName'
        */
-      reviewerNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewerName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TractorSerialNumber'
+       */
+      tractorSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

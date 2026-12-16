@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChassisAttestation } from './ChassisAttestation.js';
-import type { EmissionsAuditRecord } from './EmissionsAuditRecord.js';
+import type { SilenSukiReview } from './SilenSukiReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,38 @@ import type {
 
 export namespace PowertrainAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
+    | 'attestationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engineSerial'
+    | 'engineDisplacementCc'
     | 'entityId'
     | 'executionMode'
-    | 'fuelSystemType'
     | 'governanceStatus'
-    | 'hasMechanicalGovernor'
-    | 'ratedHorsepower'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'torqueOutputNm'
+    | 'tractorSerialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly chassisRecord: $SingleLinkAccessor<ChassisAttestation>;
-    readonly emissionsAuditRecords: EmissionsAuditRecord.ObjectSet;
+    readonly powertrainAttestations: SilenSukiReview.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestationDate'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +64,9 @@ export namespace PowertrainAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'EngineSerial'
+     *   display name: 'EngineDisplacementCc'
      */
-    readonly engineSerial: $PropType['string'] | undefined;
+    readonly engineDisplacementCc: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace PowertrainAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FuelSystemType'
-     */
-    readonly fuelSystemType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasMechanicalGovernor'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasMechanicalGovernor: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RatedHorsepower'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ratedHorsepower: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TorqueOutputNm'
+     */
+    readonly torqueOutputNm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TractorSerialNumber'
+     */
+    readonly tractorSerialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface PowertrainAttestation extends $ObjectTypeDefinition {
     strictProps: PowertrainAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PowertrainAttestation';
-    description: 'Attestation for the fossil-fuel-only diesel powertrain assembly, covering engine block, fuel system, and mechanical PTO output — explicitly rejecting DRM ECU and electronic control';
+    description: 'Attestation record certifying engine, transmission, and drivetrain assembly compliance for a farm tractor unit.';
     displayName: 'Powertrain Attestation';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface PowertrainAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chassisRecord: $ObjectMetadata.Link<ChassisAttestation, false>;
-      emissionsAuditRecords: $ObjectMetadata.Link<EmissionsAuditRecord, true>;
+      powertrainAttestations: $ObjectMetadata.Link<SilenSukiReview, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +175,15 @@ export interface PowertrainAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestationDate'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,9 +199,9 @@ export interface PowertrainAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngineSerial'
+       *   display name: 'EngineDisplacementCc'
        */
-      engineSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      engineDisplacementCc: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface PowertrainAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuelSystemType'
-       */
-      fuelSystemType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasMechanicalGovernor'
+       *   display name: 'OntologyVerificationState'
        */
-      hasMechanicalGovernor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatedHorsepower'
+       *   display name: 'RepositoryAnchorId'
        */
-      ratedHorsepower: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TorqueOutputNm'
+       */
+      torqueOutputNm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TractorSerialNumber'
+       */
+      tractorSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

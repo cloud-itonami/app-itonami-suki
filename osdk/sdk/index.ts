@@ -16,6 +16,8 @@ export {
   ChassisAttestation,
   EmissionsAuditRecord,
   FieldTestRecord,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PowertrainAttestation,
   SilenSukiReview,
 } from './ontology/objects.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PowertrainAttestation } from './PowertrainAttestation.js';
+import type { SilenSukiReview } from './SilenSukiReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,23 @@ import type {
 export namespace EmissionsAuditRecord {
   export type PropertyKeys =
     | 'auditDate'
-    | 'auditorSignature'
+    | 'auditPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuditCompliant'
-    | 'noxEmissionGperHour'
-    | 'pmEmissionGperHour'
+    | 'noxEmissionLevel'
+    | 'ontologyVerificationState'
+    | 'particulateEmissionLevel'
+    | 'repositoryAnchorId'
+    | 'tractorSerialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly powertrainRecord: $SingleLinkAccessor<PowertrainAttestation>;
+    readonly emissionsAudits: SilenSukiReview.ObjectSet;
   }
 
   export interface Props {
@@ -44,9 +47,15 @@ export namespace EmissionsAuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AuditorSignature'
+     *   display name: 'AuditPassed'
      */
-    readonly auditorSignature: $PropType['string'] | undefined;
+    readonly auditPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace EmissionsAuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuditCompliant'
+     *   display name: 'NoxEmissionLevel'
      */
-    readonly isAuditCompliant: $PropType['boolean'] | undefined;
+    readonly noxEmissionLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoxEmissionGperHour'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly noxEmissionGperHour: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PmEmissionGperHour'
+     *   display name: 'ParticulateEmissionLevel'
      */
-    readonly pmEmissionGperHour: $PropType['double'] | undefined;
+    readonly particulateEmissionLevel: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TractorSerialNumber'
+     */
+    readonly tractorSerialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
     strictProps: EmissionsAuditRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EmissionsAuditRecord';
-    description: 'Audit record documenting emissions compliance for a tractor unit, verifying fossil-fuel-only powertrain output against community-scale farming emission thresholds.';
+    description: 'Audit record tracking emissions compliance testing and regulatory certification status for a farm tractor unit.';
     displayName: 'Emissions Audit Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      powertrainRecord: $ObjectMetadata.Link<PowertrainAttestation, false>;
+      emissionsAudits: $ObjectMetadata.Link<SilenSukiReview, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,15 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuditorSignature'
+       *   display name: 'AuditPassed'
        */
-      auditorSignature: $PropertyDef<'string', 'nullable', 'single'>;
+      auditPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuditCompliant'
+       *   display name: 'NoxEmissionLevel'
        */
-      isAuditCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      noxEmissionLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoxEmissionGperHour'
+       *   display name: 'OntologyVerificationState'
        */
-      noxEmissionGperHour: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PmEmissionGperHour'
+       *   display name: 'ParticulateEmissionLevel'
        */
-      pmEmissionGperHour: $PropertyDef<'double', 'nullable', 'single'>;
+      particulateEmissionLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TractorSerialNumber'
+       */
+      tractorSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

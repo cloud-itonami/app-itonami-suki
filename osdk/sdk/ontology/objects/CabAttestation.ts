@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChassisAttestation } from './ChassisAttestation.js';
+import type { SilenSukiReview } from './SilenSukiReview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +19,40 @@ import type {
 
 export namespace CabAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'cabSerial'
+    | 'attestationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'ergonomicPass'
+    | 'ergonomicScore'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSurveillanceHardware'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'safetyCertified'
+    | 'tractorSerialNumber'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'visibilityAngleDeg';
+    | 'validationDigest';
 
   export interface Links {
-    readonly chassisRecord: $SingleLinkAccessor<ChassisAttestation>;
+    readonly cabAttestations: SilenSukiReview.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestationDate'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CabSerial'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cabSerial: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +74,9 @@ export namespace CabAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'ErgonomicPass'
+     *   display name: 'ErgonomicScore'
      */
-    readonly ergonomicPass: $PropType['boolean'] | undefined;
+    readonly ergonomicScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +92,27 @@ export namespace CabAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'HasSurveillanceHardware'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasSurveillanceHardware: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SafetyCertified'
+     */
+    readonly safetyCertified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TractorSerialNumber'
+     */
+    readonly tractorSerialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +125,6 @@ export namespace CabAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VisibilityAngleDeg'
-     */
-    readonly visibilityAngleDeg: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +155,7 @@ export interface CabAttestation extends $ObjectTypeDefinition {
     strictProps: CabAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CabAttestation';
-    description: 'Attestation record for the operator cab assembly, verifying ergonomic fit, visibility, and absence of surveillance hardware integration per the suki manufacturing methodology.';
+    description: 'Attestation record certifying cab assembly compliance for a farm tractor unit, including ergonomic and safety verification.';
     displayName: 'Cab Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +164,15 @@ export interface CabAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chassisRecord: $ObjectMetadata.Link<ChassisAttestation, false>;
+      cabAttestations: $ObjectMetadata.Link<SilenSukiReview, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +181,15 @@ export interface CabAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestationDate'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CabSerial'
+       *   display name: 'CanonicalTargetId'
        */
-      cabSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +211,9 @@ export interface CabAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErgonomicPass'
+       *   display name: 'ErgonomicScore'
        */
-      ergonomicPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ergonomicScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +229,27 @@ export interface CabAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSurveillanceHardware'
+       *   display name: 'OntologyVerificationState'
        */
-      hasSurveillanceHardware: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SafetyCertified'
+       */
+      safetyCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TractorSerialNumber'
+       */
+      tractorSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +262,6 @@ export interface CabAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VisibilityAngleDeg'
-       */
-      visibilityAngleDeg: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.CabAttestation';
     status: 'ACTIVE';
